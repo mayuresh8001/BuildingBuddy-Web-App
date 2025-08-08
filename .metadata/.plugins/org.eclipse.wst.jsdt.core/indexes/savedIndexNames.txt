@@ -1,0 +1,8 @@
+INDEX VERSION 1.4+C:\Users\Tejal\Desktop\BuildingBuddy web App\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+421581905.index
+1768875741.index
+4134733727.index
+1685491154.index
+695925334.index
+1207406773.index
+44596374.index

@@ -1,0 +1,16 @@
+.hero {
+     background-image: url('construction-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 85vh;
+    position: relative;
+    color: white;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    height: 100%;
+    width: 100%;
+    text-align: center;
+    padding-top: 15%;
+}

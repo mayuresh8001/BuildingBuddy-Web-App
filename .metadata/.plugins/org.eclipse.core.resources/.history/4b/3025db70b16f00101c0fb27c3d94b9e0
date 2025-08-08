@@ -1,0 +1,65 @@
+package Controller;
+
+import implementation.ProjectImpl;
+import implementation.MaterialImpl;
+import implementation.UsageLogImpl;
+import myProject.User;
+import myProject.Project;
+import myProject.Material;
+import myProject.UsageLog;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.IOException;
+import java.sql.Date;
+import java.util.List;
+
+@WebServlet("/UsageServlet")
+public class UsageServlet extends HttpServlet {
+    UsageLogImpl usageLogImpl = new UsageLogImpl();
+    ProjectImpl projectImpl = new ProjectImpl();
+    MaterialImpl materialImpl = new MaterialImpl();
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+        if (user == null) {
+            response.sendRedirect("login.jsp");
+            return;
+        }
+
+        String action = request.getParameter("action");
+
+        if ("log".equals(action)) {
+            int projectId = Integer.parseInt(request.getParameter("projectId"));
+            int materialId = Integer.parseInt(request.getParameter("materialId"));
+            double usedQuantity = Double.parseDouble(request.getParameter("usedQuantity"));
+
+            UsageLog usage = new UsageLog();
+            usage.setProjectId(projectId);
+            usage.setMaterialId(materialId);
+            usage.setUsedQuantity(usedQuantity);
+            usage.setUsedDate(new Date(System.currentTimeMillis()));
+
+            usageLogImpl.logUsage(usage);  // your JDBC code handles update + insert
+        }
+
+        List<Project> projects = projectImpl.getProjectsByUser(user.getUserId());
+        List<Material> materials = materialImpl.getAllMaterials();
+        List<UsageLog> usageLogs = usageLogImpl.getUsageByProject(projects.get(0).getProjectId());
+
+        request.setAttribute("projects", projects);
+        request.setAttribute("materials", materials);
+        request.setAttribute("usageLogs", usageLogs);
+
+        request.getRequestDispatcher("usage.jsp").forward(request, response);
+    }
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doPost(request, response);
+    }
+}
